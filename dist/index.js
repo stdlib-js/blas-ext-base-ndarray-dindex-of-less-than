@@ -1,5 +1,36 @@
-"use strict";var q=function(i,e){return function(){try{return e||i((e={exports:{}}).exports,e),e.exports}catch(r){throw (e=0, r)}};};var f=q(function(I,d){
-var x=require('@stdlib/ndarray-base-numel-dimension/dist'),c=require('@stdlib/ndarray-base-stride/dist'),o=require('@stdlib/ndarray-base-offset/dist'),l=require('@stdlib/ndarray-base-data-buffer/dist'),s=require('@stdlib/ndarray-base-ndarraylike2scalar/dist'),m=require('@stdlib/ndarray-base-clip-index/dist'),g=require('@stdlib/blas-ext-base-dindex-of-less-than/dist').ndarray;function p(i){var e,r,v,u,n,a,t;return t=i[0],e=s(i[1]),r=s(i[2]),a=x(t,0),r=m(r,a),r>=a?-1:(a-=r,v=c(t,0),u=o(t)+v*r,n=g(a,e,l(t),v,u),n>=0&&(n+=r),n)}d.exports=p
-});var h=f();module.exports=h;
 /** @license Apache-2.0 */
-//# sourceMappingURL=index.js.map
+
+'use strict';
+
+/**
+* Return the first index of an element in a one-dimensional double-precision floating-point ndarray which is less than a specified search element.
+*
+* @module @stdlib/blas-ext-base-ndarray-dindex-of-less-than
+*
+* @example
+* var Float64Vector = require( '@stdlib/ndarray-vector-float64' );
+* var scalar2ndarray = require( '@stdlib/ndarray-from-scalar' );
+* var dindexOfLessThan = require( '@stdlib/blas-ext-base-ndarray-dindex-of-less-than' );
+*
+* var x = new Float64Vector( [ 1.0, 1.0, 0.0 ] );
+*
+* var searchElement = scalar2ndarray( 1.0, {
+*     'dtype': 'float64'
+* });
+*
+* var fromIndex = scalar2ndarray( 0, {
+*     'dtype': 'generic'
+* });
+*
+* var v = dindexOfLessThan( [ x, searchElement, fromIndex ] );
+* // returns 2
+*/
+
+// MODULES //
+
+var main = require( './main.js' );
+
+
+// EXPORTS //
+
+module.exports = main;
